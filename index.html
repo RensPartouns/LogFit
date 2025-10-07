@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Startscherm -->
+<div id="mainContent" class="glass">
+    <h1>Welkom</h1>
+    <button class="glass-btn" onclick="showForm1()">Maak een account aan</button>
+    <button class="glass-btn" onclick="showForm2()">Inloggen</button>
+</div>
+
+<!-- Account Formulier -->
+<div id="formContainer1" class="glass hidden">
+    <h2>Maak een account</h2>
+    <form id="myForm1">
+        <input type="text" placeholder="Gebruikersnaam" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Wachtwoord" required>
+        <button type="submit" class="glass-btn">Maak aan</button>
+    </form>
+    <button class="glass-btn" onclick="closeForm1()">Terug</button>
+</div>
+
+<!-- Extra formulier na accountaanmaak -->
+<div id="formContainerExtra" class="glass hidden">
+    <h2>Vul je profielgegevens in</h2>
+    <form id="myFormExtra">
+        <input type="file" accept="image/*" placeholder="Profielfoto" required class="file-input">                                           
+        <input type="date" placeholder="Geboortdedatum" required>
+        <input type="number" placeholder="Gewicht (kg)" required>
+        <input type="number" placeholder="Lengte (Cm)" required>
+        <input type="text" placeholder="Geslacht" required>
+        <button type="submit" class="glass-btn">Verstuur</button>
+    </form>
+    <button class="glass-btn" onclick="closeFormExtra()">Terug</button>
+</div>
+
+<!-- Login Formulier -->
+<div id="formContainer2" class="glass hidden">
+    <h2>Login</h2>
+    <form id="myForm2">
+        <input type="text" id="username" placeholder="Email/Gebruikersnaam" required>
+        <input type="password" placeholder="Wachtwoord" required>
+        <button type="submit" class="glass-btn">Log in</button>
+    </form>
+    <button class="glass-btn" onclick="closeForm2()">Terug</button>
+</div>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDq21Msmr6sxjtHPf-G0vGo5oM_fGOGMkM",
+    authDomain: "logfit-530a0.firebaseapp.com",
+    projectId: "logfit-530a0",
+    storageBucket: "logfit-530a0.firebasestorage.app",
+    messagingSenderId: "304471700537",
+    appId: "1:304471700537:web:10accb6e449f5f6b7bc9e8",
+    measurementId: "G-L5W4WTQTMT"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+
+    const form = document.getElementById('myForm1');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = form.email.value;
+    const password = form.password.value;
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      alert(`Welkom ${user.email}!`);
+      // eventueel: doorverwijzen
+      // window.location.href = "/dashboard.html";
+    } catch (error) {
+      alert("Fout bij inloggen: " + error.message);
+    }
+  });
+
+  import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+const register = async (email, password) => {
+  await createUserWithEmailAndPassword(auth, email, password);
+};
+
+</script>
+
+</body>
+
+
+</html>
